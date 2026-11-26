@@ -1,0 +1,3 @@
+# Editor settings: personal configuration, not part of the project
+# Ignored to avoid leaking machine-specific details as VS Code adds settings.
+.vscode/
