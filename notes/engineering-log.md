@@ -81,3 +81,55 @@ which env it runs in rather than trusting it.
 
 **Next step:** Begin Cisco Python Essentials 1 (Week 1 of the roadmap):
 variables, data types, input/output. Build something tiny that runs.
+
+---
+
+## 2026-11-26 — Clean restart: rebuilt the environment after a Windows reinstall
+
+**Context:** Reinstalled Windows on a new 1 TB NVMe SSD. Nothing local was
+kept. The repo survived intact because the source of truth lives on GitHub —
+one `git clone` restored all seven commits from July.
+
+**What changed in my situation:**
+- Study time is now ~3–4 h per weekday (was ~5). The July roadmap stalled at
+  Week 1 because it was calibrated for a life that changed, not because it was
+  poorly executed.
+- New anchor project: automating my own job (bids/licitaciones,
+  administration, internal accounting). Real data, real user (me), real pain.
+- Hard rule from now on: **my code is public; my work data never is.**
+  Contracts, invoices (CFDI), tax IDs and amounts stay out of this repo.
+
+**Rebuilt, with decisions:**
+- **Git**: default branch `main`; Git on PATH only (no Unix tools overriding
+  Windows); Windows certificate store; Git Credential Manager (browser login,
+  key stored in Windows, no plain-text tokens).
+- **Commit identity**: GitHub `noreply` email + "block pushes that expose my
+  email". The successful push proves the email is configured correctly.
+- **Projects live in `C:\Users\bajoe\dev`**: fast SSD, outside OneDrive, no
+  admin rights, no spaces in the path. `D:` is now backup only.
+- **Miniconda instead of Anaconda**: same `conda` commands, installs only what
+  I ask for. "Just Me" install, NOT added to PATH, NOT the default Python.
+  Connected to PowerShell with `conda init` instead.
+- **Env `ai-journey` on Python 3.12**: `base` ships 3.14. Rule (better than
+  memorizing a number): use a version one or two releases behind the newest —
+  new enough to get security fixes, old enough for libraries to support it.
+- **`.gitignore` now ignores `.vscode/`**: the file held no machine path today,
+  but VS Code may add one later and I may not catch it. I removed the risk
+  instead of relying on my attention.
+
+**Prevented instead of suffered:** set the execution policy *before*
+`conda init`, so the July red error never appeared.
+
+**Lessons:**
+- Git tracks files, not folders: the empty `career/`, `resources/` and
+  `university/` folders from July never reached GitHub, so the clone could not
+  restore them. They return when they have real content.
+- Two error families: "path not found" (bad file/folder name) vs "term not
+  recognized" (command not found on PATH). Read the error before retrying.
+- Silence is information: an empty `Get-Content` output means the file exists
+  and is empty.
+- Habits to build: `Tab` to autocomplete paths, ↑ to recall commands.
+- One commit = one logical change.
+
+**Next step:** Rewrite the roadmap for ~15–20 h/week and the new anchor
+project, then start Python fundamentals for real.
